@@ -25,3 +25,7 @@
 .range-note .eyebrow{margin-bottom:6px}
 .range-note p{color:var(--muted);font-size:.92rem;line-height:1.5;margin:0}
 .range-note strong{color:#fff}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.contact h1{font:2.4rem var(--serif);margin:6px 0}
+.button.secondary:hover{border-color:var(--lime);color:var(--lime)}
+@media(max-width:760px){.contact-actions{width:100%}}
