@@ -11,35 +11,64 @@
 <body>
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="KM7DKX home"><img class="brandmark" src="callsign.png" alt="KM7DKX Ham Radio logo"></a>
-      <nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="aircraft.html" aria-current="page">Aircraft</a><a href="rally.html">Rally</a><a href="contact.html">Contact</a></nav>
+      <a class="brand" href="index.html" aria-label="KM7DKX home">
+        <img class="brandmark" src="callsign.png" alt="KM7DKX Ham Radio logo">
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="aircraft.html" aria-current="page">Aircraft</a>
+        <a href="rally.html">Rally</a>
+        <a href="get-licensed.html">Get Licensed</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </div>
   </header>
+
   <main>
     <section class="air-section" id="aircraft">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="eyebrow">Signals overhead</div><h1>Local air picture</h1></div>
+          <div>
+            <div class="eyebrow">Signals overhead</div>
+            <h1>Local air picture</h1>
+          </div>
           <p>Live aircraft received by the KM7DKX ADS-B station in Washington State.</p>
         </div>
+
         <div class="live-map-frame">
           <iframe src="https://air.km7dkx.com/" title="Live ADS-B aircraft map from KM7DKX" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
         </div>
+
         <div class="range-note">
           <div class="eyebrow">Reading the map</div>
           <p>The spiky lines on the map show my <strong>estimated range</strong> from my at-home receiver. The antenna sits indoors in a window, so it may not be performing at its best. I've seen aircraft out to about <strong>76 NM</strong>, but actual range depends heavily on aircraft altitude: higher aircraft can be received from farther away.</p>
         </div>
+
         <div class="live-map-actions">
           <p>The map is served from my home receiver. If it does not load here, open it directly.</p>
           <a class="button" href="https://air.km7dkx.com/" target="_blank" rel="noopener noreferrer">Open full ADS-B map ↗</a>
         </div>
+
         <div class="feed-card network-card">
-          <div><div class="eyebrow">Data sharing</div><h2>Following the aircraft beyond my map</h2><p>I also contribute ADS-B data to these tracking networks.</p></div>
-          <div class="feed-links"><a href="https://www.flightradar24.com/" target="_blank" rel="noopener noreferrer">FlightRadar24 ↗</a><a href="https://www.flightaware.com/user/KM7DKX" target="_blank" rel="noopener noreferrer">FlightAware · KM7DKX ↗</a><a href="https://www.tryflightdeck.com/map" target="_blank" rel="noopener noreferrer">FlightDeck ↗</a></div>
+          <div>
+            <div class="eyebrow">Data sharing</div>
+            <h2>Following the aircraft beyond my map</h2>
+            <p>I also contribute ADS-B data to these tracking networks.</p>
+          </div>
+          <div class="feed-links">
+            <a href="https://www.flightradar24.com/" target="_blank" rel="noopener noreferrer">FlightRadar24 ↗</a>
+            <a href="https://www.flightaware.com/user/KM7DKX" target="_blank" rel="noopener noreferrer">FlightAware · KM7DKX ↗</a>
+            <a href="https://www.tryflightdeck.com/map" target="_blank" rel="noopener noreferrer">FlightDeck ↗</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><span>KM7DKX · Washington State</span><span>Live aircraft tracking from my local ADS-B receiver.</span></footer>
+
+  <footer class="wrap footer">
+    <span>KM7DKX · Washington State</span>
+    <span>Live aircraft tracking from my local ADS-B receiver.</span>
+  </footer>
 </body>
 </html>
