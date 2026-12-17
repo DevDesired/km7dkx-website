@@ -7,6 +7,14 @@
   <meta name="description" content="Live ADS-B aircraft tracking from KM7DKX in Washington State.">
   <title>KM7DKX · Aircraft Tracking</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="callsign.png">
+  <link rel="apple-touch-icon" href="callsign.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KM7DKX">
+  <meta property="og:image" content="https://km7dkx.com/Callsign%20Banner.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://km7dkx.com/Callsign%20Banner.jpg">
 </head>
 <body>
   <header class="topbar">
@@ -276,20 +284,28 @@
         return notes.length ? notes.join(' · ') : mainPart;
       }
 
-      function fetchMetarJson() {
-        return fetch(awcDirectUrl)
-          .then(res => {
-            if (!res.ok) throw new Error('Direct AWC HTTP ' + res.status);
-            return res.json();
-          })
-          .catch(() => {
-            return fetch(awcProxyUrl).then(res => {
-              if (!res.ok) throw new Error('Proxy AWC HTTP ' + res.status);
-              return res.json();
-            });
-          });
-      }
+function fetchMetarJson() {
+        const urls = [
+          awcDirectUrl,
+          awcProxyUrl,
+          'https://corsproxy.io/?url=' + encodeURIComponent(awcDirectUrl)
+        ];
 
+        function fetchWithTimeout(url, ms = 6000) {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), ms);
+          return fetch(url, { cache: 'no-store', signal: ctrl.signal })
+            .finally(() => clearTimeout(timer));
+        }
+
+        return urls.reduce((chain, url) => {
+          return chain.catch(() => fetchWithTimeout(url).then(res => {
+            if (!res.ok) throw new Error('HTTP ' + res.status + ' from ' + url);
+            return res.json();
+          }));
+        }, Promise.reject(new Error('No METAR URLs tried')));
+      }
+      
       function refresh() {
         document.getElementById('wx-updated').textContent = 'Refreshing…';
 

@@ -1,25 +1,187 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111918"><meta name="description" content="KM7DKX , amateur radio, rally communications, and aircraft tracking in Washington State."><title>KM7DKX · Rally Communications</title><link rel="stylesheet" href="styles.css"></head><body><header class="topbar"><div class="wrap nav"><a class="brand" href="index.html" aria-label="KM7DKX home"><img class="brandmark" src="callsign.png" alt="KM7DKX Ham Radio logo"></a><nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="aircraft.html">Aircraft</a><a href="rally.html">Rally</a><a href="get-licensed.html">Get Licensed</a><a href="contact.html">Contact</a></nav></div></header><main><section class="rally" id="rally"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Field communications · 2027</div><h2>Rally radio.</h2></div><p>These are the rallies I attend and can speak to. Select an event for details and volunteer signup.</p></div><div class="rally-grid">
-      <details class="event"><summary><div class="event-art wild"><img src="wild-west.avif" alt="Wild West Rally artwork"></div><time>February 28, 2027 · Raymond, WA</time><h3>Wild West Rally</h3><p>Regional gravel rally on the Palix stage.</p></summary><div class="event-body"><p>For 2027, the Palix Stage runs in a regional format, twice in each direction, for approximately 34 stage miles across two stages.</p><div class="event-facts"><div class="fact"><b>Classification</b>ARA Western Regional</div><div class="fact"><b>Surface</b>Hard-packed gravel</div><div class="fact"><b>Competition</b>34 miles</div><div class="fact"><b>Location</b>Raymond, Washington</div></div><p><strong>Volunteer signup opens closer to the event.</strong></p><a class="event-link" href="https://www.rallydata2.com/index.php" target="_blank" rel="noreferrer">Sign up to volunteer on RallyData2 ↗</a><br><a class="event-link" href="https://www.americanrallyassociation.org/wild-west-classic" target="_blank" rel="noreferrer">Official event information ↗</a></div></details>
-      <details class="event portrait"><summary><div class="event-art"><img src="olympus-shield.avif" alt="Olympus Rally shield"></div><time>April 17–18, 2027 · Shelton, WA</time><h3>Olympus Rally</h3><p>Long, twisting stages through the Olympic Peninsula forests.</p></summary><div class="event-body"><p>For more than 40 years, Olympus Rally has brought stage rally to the forests of the Olympic Peninsula. Long stages, changing weather, and demanding roads test both cars and drivers.</p><div class="event-facts"><div class="fact"><b>Classification</b>ARA National &amp; West Regional</div><div class="fact"><b>Surface</b>Hard and loose-packed gravel</div><div class="fact"><b>Competition</b>About 120 miles</div><div class="fact"><b>Location</b>Shelton, Washington</div></div><p><strong>Volunteer signup opens closer to the event.</strong></p><a class="event-link" href="https://www.rallydata2.com/index.php" target="_blank" rel="noreferrer">Sign up to volunteer on RallyData2 ↗</a><br><a class="event-link" href="https://www.americanrallyassociation.org/olympusrally" target="_blank" rel="noreferrer">Official event information ↗</a></div></details>
-      <details class="event"><summary><div class="event-art otr"><img src="otr-banner.avif" alt="Oregon Trail Rally banner"></div><time>May 14–16, 2027 · Oregon &amp; Washington</time><h3>Oregon Trail Rally</h3><p>Multi-surface stages from Portland to the Columbia River Gorge.</p></summary><div class="event-body"><p>First run in 1984, Oregon Trail Rally mixes Portland International Raceway tarmac with high-desert gravel near Goldendale and Dufur. Highlights include Maryhill Loops Road, fast open roads, water crossings, and the Boyd Jump.</p><div class="event-facts"><div class="fact"><b>Classification</b>ARA National &amp; West Regional</div><div class="fact"><b>Surface</b>Gravel and tarmac</div><div class="fact"><b>Distance</b>About 108 competition / 272 transit miles</div><div class="fact"><b>Locations</b>Portland, OR · Goldendale, WA · Dufur, OR</div></div><p><strong>Volunteer signup opens closer to the event.</strong></p><a class="event-link" href="https://www.rallydata2.com/index.php" target="_blank" rel="noreferrer">Sign up to volunteer on RallyData2 ↗</a><br><a class="event-link" href="https://www.americanrallyassociation.org/oregontrailrally" target="_blank" rel="noreferrer">Official event information ↗</a></div></details>
-      <details class="event portrait"><summary><div class="event-art"><img src="nagle-logo.avif" alt="Mike Nagle RallySprint logo"></div><time>November 7, 2027 · St. Helens, OR</time><h3>Mike Nagle RallySprint</h3><p>A two-day volunteer-friendly event on hard-packed gravel.</p></summary><div class="event-body"><p>The 2027 event returns on the familiar road in reverse direction, with recce and tech on Saturday and racing Sunday. A Parc Exposé in historic downtown St. Helens kicks things off. At 39 stage miles, it offers a relaxed setting for testing, learning, and volunteering. There are no spectator areas; friends and family are encouraged to volunteer.</p><div class="event-facts"><div class="fact"><b>Classification</b>ARA RallySprint · no championship points</div><div class="fact"><b>Surface</b>Hard-packed gravel</div><div class="fact"><b>Competition</b>39 stage miles</div><div class="fact"><b>Location</b>St. Helens, Oregon</div></div><p><strong>Volunteer signup opens closer to the event.</strong></p><a class="event-link" href="https://www.rallydata2.com/index.php" target="_blank" rel="noreferrer">Sign up to volunteer on RallyData2 ↗</a><br><a class="event-link" href="https://www.americanrallyassociation.org/mike-nagle-rally" target="_blank" rel="noreferrer">Official event information ↗</a></div></details>
-    </div><div class="rally-foot"><span>Volunteer signup for each rally is through RallyData2; signups open closer to the event.</span><a class="button secondary" href="https://www.americanrallyassociation.org/2027-ara-schedule" target="_blank" rel="noreferrer">2027 ARA schedule ↗</a></div></div></section><dialog class="event-dialog" id="event-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h3 id="dialog-title"></h3><button class="dialog-close" type="button" aria-label="Close event details">×</button></div><div id="dialog-content"></div></dialog>
-  <script>
-    const eventDialog=document.querySelector('#event-dialog');
-    const dialogTitle=document.querySelector('#dialog-title');
-    const dialogContent=document.querySelector('#dialog-content');
-    document.querySelectorAll('.event').forEach(card=>{
-      card.querySelector('summary').addEventListener('click',event=>{
-        event.preventDefault();
-        dialogTitle.textContent=card.querySelector('h3').textContent;
-        dialogContent.replaceChildren();
-        const art=card.querySelector('.event-art').cloneNode(true);
-        art.style.cssText='height:'+(card.classList.contains('portrait')?'280px':'180px')+';margin:0 24px;background:#f1eee6;display:grid;place-items:center;overflow:hidden';
-        const image=art.querySelector('img'); image.style.cssText='width:100%;height:100%;box-sizing:border-box;object-fit:contain;padding:8px';
-        dialogContent.append(art,card.querySelector('.event-body').cloneNode(true));
-        eventDialog.showModal();
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111918">
+  <meta name="description" content="KM7DKX, amateur radio, rally communications, and aircraft tracking in Washington State.">
+  <title>KM7DKX · Rally Communications</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="callsign.png">
+  <link rel="apple-touch-icon" href="callsign.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KM7DKX">
+  <meta property="og:image" content="https://km7dkx.com/Callsign%20Banner.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://km7dkx.com/Callsign%20Banner.jpg">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="KM7DKX home">
+        <img class="brandmark" src="callsign.png" alt="KM7DKX Ham Radio logo">
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="aircraft.html">Aircraft</a>
+        <a href="rally.html" aria-current="page">Rally</a>
+        <a href="get-licensed.html">Get Licensed</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="rally" id="rally">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Field communications · 2027</div>
+            <h2>Rally radio.</h2>
+          </div>
+          <p>These are the rallies I attend and can speak to. Select an event for details and volunteer signup.</p>
+        </div>
+
+        <div class="rally-grid">
+          <details class="event">
+            <summary>
+              <div class="event-art wild">
+                <img src="wild-west.avif" alt="Wild West Rally artwork">
+              </div>
+              <time>February 28, 2027 · Raymond, WA</time>
+              <h3>Wild West Rally</h3>
+              <p>Regional gravel rally on the Palix stage.</p>
+            </summary>
+            <div class="event-body">
+              <p>For 2027, the Palix Stage runs in a regional format, twice in each direction, for approximately 34 stage miles across two stages.</p>
+              <div class="event-facts">
+                <div class="fact"><b>Classification</b>ARA Western Regional</div>
+                <div class="fact"><b>Surface</b>Hard-packed gravel</div>
+                <div class="fact"><b>Competition</b>34 miles</div>
+                <div class="fact"><b>Location</b>Raymond, Washington</div>
+              </div>
+              <p><strong>Volunteer signup opens closer to the event.</strong></p>
+              <a class="event-link" href="https://www.rallydata2.com/index.php" target="_blank" rel="noreferrer">Sign up to volunteer on RallyData2 ↗</a><br>
+              <a class="event-link" href="https://www.americanrallyassociation.org/wild-west-classic" target="_blank" rel="noreferrer">Official event information ↗</a>
+            </div>
+          </details>
+
+          <details class="event portrait">
+            <summary>
+              <div class="event-art">
+                <img src="olympus-shield.avif" alt="Olympus Rally shield">
+              </div>
+              <time>April 17–18, 2027 · Shelton, WA</time>
+              <h3>Olympus Rally</h3>
+              <p>Long, twisting stages through the Olympic Peninsula forests.</p>
+            </summary>
+            <div class="event-body">
+              <p>For more than 40 years, Olympus Rally has brought stage rally to the forests of the Olympic Peninsula. Long stages, changing weather, and demanding roads test both cars and drivers.</p>
+              <div class="event-facts">
+                <div class="fact"><b>Classification</b>ARA National &amp; West Regional</div>
+                <div class="fact"><b>Surface</b>Hard and loose-packed gravel</div>
+                <div class="fact"><b>Competition</b>About 120 miles</div>
+                <div class="fact"><b>Location</b>Shelton, Washington</div>
+              </div>
+              <p><strong>Volunteer signup opens closer to the event.</strong></p>
+              <a class="event-link" href="https://www.rallydata2.com/index.php" target="_blank" rel="noreferrer">Sign up to volunteer on RallyData2 ↗</a><br>
+              <a class="event-link" href="https://www.americanrallyassociation.org/olympusrally" target="_blank" rel="noreferrer">Official event information ↗</a>
+            </div>
+          </details>
+
+          <details class="event">
+            <summary>
+              <div class="event-art otr">
+                <img src="otr-banner.avif" alt="Oregon Trail Rally banner">
+              </div>
+              <time>May 14–16, 2027 · Oregon &amp; Washington</time>
+              <h3>Oregon Trail Rally</h3>
+              <p>Multi-surface stages from Portland to the Columbia River Gorge.</p>
+            </summary>
+            <div class="event-body">
+              <p>First run in 1984, Oregon Trail Rally mixes Portland International Raceway tarmac with high-desert gravel near Goldendale and Dufur. Highlights include Maryhill Loops Road, fast open roads, water crossings, and the Boyd Jump.</p>
+              <div class="event-facts">
+                <div class="fact"><b>Classification</b>ARA National &amp; West Regional</div>
+                <div class="fact"><b>Surface</b>Gravel and tarmac</div>
+                <div class="fact"><b>Distance</b>About 108 competition / 272 transit miles</div>
+                <div class="fact"><b>Locations</b>Portland, OR · Goldendale, WA · Dufur, OR</div>
+              </div>
+              <p><strong>Volunteer signup opens closer to the event.</strong></p>
+              <a class="event-link" href="https://www.rallydata2.com/index.php" target="_blank" rel="noreferrer">Sign up to volunteer on RallyData2 ↗</a><br>
+              <a class="event-link" href="https://www.americanrallyassociation.org/oregontrailrally" target="_blank" rel="noreferrer">Official event information ↗</a>
+            </div>
+          </details>
+
+          <details class="event portrait">
+            <summary>
+              <div class="event-art">
+                <img src="nagle-logo.avif" alt="Mike Nagle RallySprint logo">
+              </div>
+              <time>November 7, 2027 · St. Helens, OR</time>
+              <h3>Mike Nagle RallySprint</h3>
+              <p>A two-day volunteer-friendly event on hard-packed gravel.</p>
+            </summary>
+            <div class="event-body">
+              <p>The 2027 event returns on the familiar road in reverse direction, with recce and tech on Saturday and racing Sunday. A Parc Exposé in historic downtown St. Helens kicks things off. At 39 stage miles, it offers a relaxed setting for testing, learning, and volunteering. There are no spectator areas; friends and family are encouraged to volunteer.</p>
+              <div class="event-facts">
+                <div class="fact"><b>Classification</b>ARA RallySprint · no championship points</div>
+                <div class="fact"><b>Surface</b>Hard-packed gravel</div>
+                <div class="fact"><b>Competition</b>39 stage miles</div>
+                <div class="fact"><b>Location</b>St. Helens, Oregon</div>
+              </div>
+              <p><strong>Volunteer signup opens closer to the event.</strong></p>
+              <a class="event-link" href="https://www.rallydata2.com/index.php" target="_blank" rel="noreferrer">Sign up to volunteer on RallyData2 ↗</a><br>
+              <a class="event-link" href="https://www.americanrallyassociation.org/mike-nagle-rally" target="_blank" rel="noreferrer">Official event information ↗</a>
+            </div>
+          </details>
+        </div>
+
+        <div class="rally-foot">
+          <span>Volunteer signup for each rally is through RallyData2; signups open closer to the event.</span>
+          <a class="button secondary" href="https://www.americanrallyassociation.org/2027-ara-schedule" target="_blank" rel="noreferrer">2027 ARA schedule ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="event-dialog" id="event-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h3 id="dialog-title"></h3>
+        <button class="dialog-close" type="button" aria-label="Close event details">×</button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+
+    <script>
+      const eventDialog = document.querySelector('#event-dialog');
+      const dialogTitle = document.querySelector('#dialog-title');
+      const dialogContent = document.querySelector('#dialog-content');
+
+      document.querySelectorAll('.event').forEach(card => {
+        card.querySelector('summary').addEventListener('click', event => {
+          event.preventDefault();
+          dialogTitle.textContent = card.querySelector('h3').textContent;
+          dialogContent.replaceChildren();
+          const art = card.querySelector('.event-art').cloneNode(true);
+          art.style.cssText = 'height:' + (card.classList.contains('portrait') ? '280px' : '180px') + ';margin:0 24px;background:#f1eee6;display:grid;place-items:center;overflow:hidden';
+          const image = art.querySelector('img');
+          image.style.cssText = 'width:100%;height:100%;box-sizing:border-box;object-fit:contain;padding:8px';
+          dialogContent.append(art, card.querySelector('.event-body').cloneNode(true));
+          eventDialog.showModal();
+        });
       });
-    });
-    document.querySelector('.dialog-close').addEventListener('click',()=>eventDialog.close());
-    eventDialog.addEventListener('click',event=>{if(event.target===eventDialog)eventDialog.close()});
-  </script></main><footer class="wrap footer"><span>KM7DKX · Washington State</span><span>Built for radio, rally, and the view from above.</span></footer></body></html>
+
+      document.querySelector('.dialog-close').addEventListener('click', () => eventDialog.close());
+      eventDialog.addEventListener('click', event => {
+        if (event.target === eventDialog) eventDialog.close();
+      });
+    </script>
+  </main>
+
+  <footer class="wrap footer">
+    <span>KM7DKX · Washington State</span>
+    <span>Built for radio, rally, and the view from above.</span>
+  </footer>
+</body>
+</html>
