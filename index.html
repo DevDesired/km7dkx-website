@@ -29,7 +29,7 @@
     <div class="wrap hero">
       <div>
         <div class="eyebrow">Washington State · Amateur Radio · Field Operations</div>
-        <h1>Signals for<br><span>the moments</span><br>that matter.</h1>
+        <h1>Curious About<br><span>Every Signal</span><br>Out There.</h1>
         <p>I’m KM7DKX, a Radio Enthusiast, Emergency Communications Volunteer, Rally Volunteer, and Aircraft Tracking Contributor. I use radio to explore, serve, and help people stay connected.</p>
         <div class="actions">
           <a class="button" href="about.html#emcomm">Emergency communications</a>
@@ -48,6 +48,29 @@
       <div class="id-item">GMRS<strong>WSCK334</strong></div>
       <div class="id-item">Operating since<strong>GMRS 2024 · Amateur 2025</strong></div>
       <a class="id-item qrz-link" href="https://www.qrz.com/db/km7dkx" target="_blank" rel="noopener noreferrer">Find me on<strong>QRZ ↗</strong></a>
+    </div>
+
+    <div class="wrap">
+      <div class="band-strip" aria-live="polite">
+        <div class="band-top">
+          <div>
+            <div class="eyebrow">HF propagation · Live solar data</div>
+            <div class="band-updated" id="band-updated">Loading band conditions…</div>
+          </div>
+          <div class="band-indices">
+            <div class="band-metric"><span class="wx-label">SFI</span><strong id="band-sfi">--</strong></div>
+            <div class="band-metric"><span class="wx-label">SSN</span><strong id="band-ssn">--</strong></div>
+            <div class="band-metric"><span class="wx-label">A-Index</span><strong id="band-a">--</strong></div>
+            <div class="band-metric"><span class="wx-label">K-Index</span><strong id="band-k">--</strong></div>
+          </div>
+        </div>
+        <div class="band-grid" id="band-grid">
+          <div class="band-pill"><span class="band-name">80m–40m</span><span class="band-cond" id="b-80-40">Day: -- · Night: --</span></div>
+          <div class="band-pill"><span class="band-name">30m–20m</span><span class="band-cond" id="b-30-20">Day: -- · Night: --</span></div>
+          <div class="band-pill"><span class="band-name">17m–15m</span><span class="band-cond" id="b-17-15">Day: -- · Night: --</span></div>
+          <div class="band-pill"><span class="band-name">12m–10m</span><span class="band-cond" id="b-12-10">Day: -- · Night: --</span></div>
+        </div>
+      </div>
     </div>
 
     <section class="emcomm-feature">
@@ -96,5 +119,165 @@
     <span>KM7DKX · Washington State</span>
     <span>Built for radio, rally, and the view from above.</span>
   </footer>
+
+  <script>
+    (function loadBandConditions() {
+      const mfhDirect = 'https://www.mapforham.com/hf-propagation/data/solar.json';
+      const mfhProxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(mfhDirect);
+      const hamqslDirect = 'https://www.hamqsl.com/solarxml.php';
+      const hamqslProxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(hamqslDirect);
+
+      function fetchWithTimeout(url, ms = 6000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms);
+        return fetch(url, { cache: 'no-store', signal: ctrl.signal })
+          .finally(() => clearTimeout(timer));
+      }
+
+      function fetchJson(urls) {
+        return urls.reduce((chain, url) => {
+          return chain.catch(() => fetchWithTimeout(url).then(r => {
+            if (!r.ok) throw new Error('HTTP ' + r.status + ' from ' + url);
+            return r.json();
+          }));
+        }, Promise.reject(new Error('No JSON URLs tried')));
+      }
+
+      function fetchText(urls) {
+        return urls.reduce((chain, url) => {
+          return chain.catch(() => fetchWithTimeout(url).then(r => {
+            if (!r.ok) throw new Error('HTTP ' + r.status + ' from ' + url);
+            return r.text();
+          }));
+        }, Promise.reject(new Error('No text URLs tried')));
+      }
+
+      function setVal(id, val) {
+        const el = document.getElementById(id);
+        if (el && val !== undefined && val !== null && String(val).trim() !== '') {
+          el.textContent = val;
+        }
+      }
+
+      function setBand(elId, day, night) {
+        setVal(elId, `Day: ${day || '--'} · Night: ${night || '--'}`);
+      }
+
+      function applyMapForHam(d) {
+        if (!d || typeof d !== 'object') return false;
+        setVal('band-sfi', d.solar_flux ?? d.sfi);
+        setVal('band-ssn', d.sunspots ?? d.sunspot_number ?? d.ssn);
+        setVal('band-a', d.a_index ?? d.aindex);
+        setVal('band-k', d.k_index ?? d.kindex);
+
+        const rawBands = d.bands || d.bands_detail || d.hf_bands || d.calculatedconditions;
+        let matchedAny = false;
+        if (rawBands) {
+          const map = {};
+          if (Array.isArray(rawBands)) {
+            rawBands.forEach(item => {
+              if (item && item.name) {
+                map[item.name.toLowerCase().replace(/\s+/g, '')] = item;
+              }
+            });
+          } else if (typeof rawBands === 'object') {
+            Object.keys(rawBands).forEach(k => {
+              map[k.toLowerCase().replace(/\s+/g, '')] = rawBands[k];
+            });
+          }
+
+          const targets = [
+            ['80m-40m', 'b-80-40'],
+            ['30m-20m', 'b-30-20'],
+            ['17m-15m', 'b-17-15'],
+            ['12m-10m', 'b-12-10']
+          ];
+          targets.forEach(([key, elId]) => {
+            const entry = map[key];
+            if (entry) {
+              setBand(elId, entry.day ?? entry.Day, entry.night ?? entry.Night);
+              matchedAny = true;
+            }
+          });
+        }
+        return matchedAny || Boolean(d.solar_flux ?? d.sfi);
+      }
+
+      function applyHamQslXml(xmlText) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(xmlText, 'text/xml');
+        const solar = doc.querySelector('solar');
+        if (!solar) return false;
+
+        const txt = sel => {
+          const n = solar.querySelector(sel);
+          return n && n.textContent ? n.textContent.trim() : null;
+        };
+
+        setVal('band-sfi', txt('solarflux'));
+        setVal('band-ssn', txt('sunspots'));
+        setVal('band-a', txt('aindex'));
+        setVal('band-k', txt('kindex'));
+
+        const bandMap = {};
+        doc.querySelectorAll('calculatedconditions band').forEach(b => {
+          const name = (b.getAttribute('name') || '').toLowerCase().trim();
+          const time = (b.getAttribute('time') || '').toLowerCase().trim();
+          const cond = (b.textContent || '').trim();
+          if (!bandMap[name]) bandMap[name] = {};
+          bandMap[name][time] = cond;
+        });
+
+        const avgCond = (bands, time) => {
+          const rank = { poor: 1, fair: 2, good: 3 };
+          const inv = { 1: 'Poor', 2: 'Fair', 3: 'Good' };
+          let best = 0;
+          bands.forEach(bn => {
+            const val = ((bandMap[bn] && bandMap[bn][time]) || '').toLowerCase();
+            if (rank[val] && rank[val] > best) best = rank[val];
+          });
+          return best ? inv[best] : '--';
+        };
+
+        setBand('b-80-40', avgCond(['80m', '40m'], 'day'), avgCond(['80m', '40m'], 'night'));
+        setBand('b-30-20', avgCond(['30m', '20m'], 'day'), avgCond(['30m', '20m'], 'night'));
+        setBand('b-17-15', avgCond(['17m', '15m'], 'day'), avgCond(['17m', '15m'], 'night'));
+        setBand('b-12-10', avgCond(['12m', '10m'], 'day'), avgCond(['12m', '10m'], 'night'));
+        return true;
+      }
+
+      function markUpdated() {
+        const t = new Date().toLocaleTimeString('en-US', {
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZoneName: 'short'
+        });
+        setVal('band-updated', `Updated ${t}`);
+      }
+
+      function refresh() {
+        fetchJson([mfhDirect, mfhProxy])
+          .then(d => {
+            const ok = applyMapForHam(d);
+            if (!ok) throw new Error('MapForHam JSON missing expected fields');
+            markUpdated();
+          })
+          .catch(err => {
+            console.warn('MapForHam fetch/parse failed, trying HamQSL:', err);
+            return fetchText([hamqslDirect, hamqslProxy]).then(xml => {
+              if (!applyHamQslXml(xml)) throw new Error('HamQSL XML parse failed');
+              markUpdated();
+            });
+          })
+          .catch(err => {
+            console.warn('All band condition sources failed:', err);
+            setVal('band-updated', 'Live solar data temporarily unavailable.');
+          });
+      }
+
+      refresh();
+      setInterval(refresh, 600000);
+    })();
+  </script>
 </body>
 </html>
