@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111918">
-  <meta name="description" content="Live DMR Pi-Star hotspot and AllStarLink node 68797 dashboards from KM7DKX in Washington State.">
+  <meta name="description" content="Live AllStarLink node 68797 dashboard from KM7DKX in Washington State.">
   <title>KM7DKX · Hotspots</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="callsign.png">
@@ -40,36 +40,13 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Digital &amp; FM nodes · QTH</div>
-            <h1>Live hotspots</h1>
+            <div class="eyebrow">FM node · QTH</div>
+            <h1>AllStar Node 68797</h1>
           </div>
-          <p>DMR hotspot on top and AllStarLink node 68797 monitor below. All Located at my QTH</p>
+          <p>Live Allmon3 monitor for KM7DKX AllStarLink node 68797.</p>
         </div>
 
         <div class="hotspot-stack">
-          <article class="hotspot-card" data-node="dmr" data-url="https://dmr.km7dkx.com/">
-            <div class="hotspot-head">
-              <div class="hotspot-title">
-                <span class="hotspot-dot" id="dot-dmr" aria-hidden="true"></span>
-                <div>
-                  <div class="eyebrow">Pi-Star · Top</div>
-                  <h2>DMR Hotspot</h2>
-                </div>
-              </div>
-              <div class="hotspot-actions">
-                <button class="button secondary" type="button" onclick="checkHotspot('dmr')">Recheck</button>
-                <a class="button" href="https://dmr.km7dkx.com/" target="_blank" rel="noopener noreferrer">Open ↗</a>
-              </div>
-            </div>
-            <div class="hotspot-frame">
-              <iframe id="frame-dmr" title="KM7DKX DMR Pi-Star hotspot dashboard" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
-              <div class="hotspot-offline" id="offline-dmr" role="status" aria-live="polite">
-                <strong>DMR Hotspot</strong>
-                <p>This node is currently Offline. Please checkback later</p>
-              </div>
-            </div>
-          </article>
-
           <article class="hotspot-card" data-node="allstar" data-url="https://allstar.km7dkx.com/allmon3/">
             <div class="hotspot-head">
               <div class="hotspot-title">
@@ -149,10 +126,8 @@
         setHotspotState(id, ok ? 'online' : 'offline', url);
       };
 
-      window.checkHotspot('dmr');
       window.checkHotspot('allstar');
       setInterval(() => {
-        window.checkHotspot('dmr');
         window.checkHotspot('allstar');
       }, 30000);
     })();
