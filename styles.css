@@ -274,6 +274,7 @@ section {
   background: var(--lime);
   color: var(--ink);
 }
+
 /* Live HF Band Conditions strip on Home */
 .band-strip {
   margin: 22px 0 36px;
@@ -1283,7 +1284,117 @@ section {
 
 
 /* ==========================================================================
-   9. RESPONSIVE BREAKPOINTS
+   9. HOTSPOTS PAGE (hotspots.html)
+   ========================================================================== */
+.hotspot-stack {
+  display: grid;
+  gap: 24px;
+}
+
+.hotspot-card {
+  background: var(--panel);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--lime);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px #17201e1c;
+}
+
+.hotspot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hotspot-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hotspot-title h2 {
+  font: 1.55rem/1.05 var(--serif);
+  margin: 4px 0 0;
+}
+
+.hotspot-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d19341;
+  flex: 0 0 auto;
+}
+
+.hotspot-dot.online {
+  background: var(--lime);
+}
+
+.hotspot-dot.offline {
+  background: var(--orange);
+}
+
+.hotspot-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hotspot-actions button.button {
+  cursor: pointer;
+}
+
+.hotspot-frame {
+  position: relative;
+  height: min(70vh, 680px);
+  min-height: 400px;
+  background: #111918;
+}
+
+.hotspot-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #111918;
+}
+
+.hotspot-offline {
+  display: none;
+  height: 100%;
+  padding: 36px 24px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  background: #141d1b;
+}
+
+.hotspot-offline.show {
+  display: flex;
+}
+
+.hotspot-offline strong {
+  font: 1.7rem var(--serif);
+  color: var(--paper);
+}
+
+.hotspot-offline p {
+  margin: 0;
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+
+/* ==========================================================================
+   10. RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 900px) {
   .license-grid,

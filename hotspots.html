@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111918">
+  <meta name="description" content="Live DMR Pi-Star hotspot and AllStarLink node 68797 dashboards from KM7DKX in Washington State.">
+  <title>KM7DKX · Hotspots</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="callsign.png">
+  <link rel="apple-touch-icon" href="callsign.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KM7DKX">
+  <meta property="og:image" content="https://km7dkx.com/Callsign%20Banner.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://km7dkx.com/Callsign%20Banner.jpg">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="KM7DKX home">
+        <img class="brandmark" src="callsign.png" alt="KM7DKX Ham Radio logo">
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="aircraft.html">Aircraft</a>
+        <a href="scanner.html">Scanner</a>
+        <a href="hotspots.html" aria-current="page">Hotspots</a>
+        <a href="rally.html">Rally</a>
+        <a href="get-licensed.html">Get Licensed</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="air-section" id="hotspots">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Digital &amp; FM nodes · QTH</div>
+            <h1>Live hotspots</h1>
+          </div>
+          <p>DMR hotspot on top and AllStarLink node 68797 monitor below. All Located at my QTH</p>
+        </div>
+
+        <div class="hotspot-stack">
+          <article class="hotspot-card" data-node="dmr" data-url="https://dmr.km7dkx.com/">
+            <div class="hotspot-head">
+              <div class="hotspot-title">
+                <span class="hotspot-dot" id="dot-dmr" aria-hidden="true"></span>
+                <div>
+                  <div class="eyebrow">Pi-Star · Top</div>
+                  <h2>DMR Hotspot</h2>
+                </div>
+              </div>
+              <div class="hotspot-actions">
+                <button class="button secondary" type="button" onclick="checkHotspot('dmr')">Recheck</button>
+                <a class="button" href="https://dmr.km7dkx.com/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              </div>
+            </div>
+            <div class="hotspot-frame">
+              <iframe id="frame-dmr" title="KM7DKX DMR Pi-Star hotspot dashboard" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+              <div class="hotspot-offline" id="offline-dmr" role="status" aria-live="polite">
+                <strong>DMR Hotspot</strong>
+                <p>This node is currently Offline. Please checkback later</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="hotspot-card" data-node="allstar" data-url="https://allstar.km7dkx.com/allmon3/">
+            <div class="hotspot-head">
+              <div class="hotspot-title">
+                <span class="hotspot-dot" id="dot-allstar" aria-hidden="true"></span>
+                <div>
+                  <div class="eyebrow">Allmon3 · Node 68797</div>
+                  <h2>AllStar Node</h2>
+                </div>
+              </div>
+              <div class="hotspot-actions">
+                <button class="button secondary" type="button" onclick="checkHotspot('allstar')">Recheck</button>
+                <a class="button" href="https://allstar.km7dkx.com/allmon3/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              </div>
+            </div>
+            <div class="hotspot-frame">
+              <iframe id="frame-allstar" title="KM7DKX AllStarLink node 68797 monitor" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+              <div class="hotspot-offline" id="offline-allstar" role="status" aria-live="polite">
+                <strong>AllStar Node</strong>
+                <p>This node is currently Offline. Please checkback later</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>KM7DKX · Washington State</span>
+    <span>Built for radio, rally, and the view from above.</span>
+  </footer>
+
+  <script>
+    (function () {
+      async function probeReachable(url, timeoutMs = 4500) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const sep = url.includes('?') ? '&' : '?';
+          await fetch(`${url}${sep}ping=${Date.now()}`, {
+            mode: 'no-cors',
+            cache: 'no-store',
+            signal: controller.signal
+          });
+          return true;
+        } catch {
+          return false;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function setHotspotState(id, state, url) {
+        const dot = document.getElementById(`dot-${id}`);
+        const frame = document.getElementById(`frame-${id}`);
+        const offline = document.getElementById(`offline-${id}`);
+
+        dot.className = 'hotspot-dot' + (state ? ` ${state}` : '');
+
+        if (state === 'online') {
+          offline.classList.remove('show');
+          frame.style.display = 'block';
+          if (frame.src !== url) frame.src = url;
+        } else {
+          frame.style.display = 'none';
+          frame.removeAttribute('src');
+          offline.classList.add('show');
+        }
+      }
+
+      window.checkHotspot = async function (id) {
+        const card = document.querySelector(`[data-node="${id}"]`);
+        if (!card) return;
+        const url = card.dataset.url;
+        setHotspotState(id, '', url);
+        const ok = await probeReachable(url);
+        setHotspotState(id, ok ? 'online' : 'offline', url);
+      };
+
+      window.checkHotspot('dmr');
+      window.checkHotspot('allstar');
+      setInterval(() => {
+        window.checkHotspot('dmr');
+        window.checkHotspot('allstar');
+      }, 30000);
+    })();
+  </script>
+</body>
+</html>
