@@ -381,9 +381,9 @@ section {
   margin: 0 0 18px;
 }
 
-/* 3-card quick links grid on Home ("Radio is the common thread") */
+/* Quick links grid on Home ("Radio is the common thread") */
 .page-links {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
 .page-links .event {
@@ -587,7 +587,7 @@ section {
 
 
 /* ==========================================================================
-   5. AIRCRAFT TRACKING & WEATHER STRIP (aircraft.html + legacy/unused map classes)
+   5. AIRCRAFT TRACKING & WEATHER STRIP (aircraft.html + scanner.html)
    ========================================================================== */
 .air-section {
   background: #e9e6dc;
@@ -703,7 +703,7 @@ section {
   color: #d8e0d8;
 }
 
-/* ADS-B iframe, range note & data-sharing links */
+/* ADS-B / scanner iframe, range note & data-sharing links */
 .live-map-frame {
   height: min(74vh, 760px);
   min-height: 440px;
