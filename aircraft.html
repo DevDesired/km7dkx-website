@@ -108,12 +108,12 @@
           <a class="button" href="https://air.km7dkx.com/" target="_blank" rel="noopener noreferrer">Open full ADS-B map ↗</a>
         </div>
 
-        <section class="acars-card" aria-label="ACARS Drama Published Insights">
+        <section class="acars-card" aria-label="ACARS Drama Published Messages">
           <div class="acars-head">
             <div>
-              <div class="eyebrow">ACARS Drama · Published Insights</div>
-              <h2>Recent ACARS Highlights</h2>
-              <p class="acars-sub">Showing publicly published ACARS Drama insight posts, updated every 60 seconds.</p>
+              <div class="eyebrow">ACARS Drama · Published Feed</div>
+              <h2>Recent Published ACARS Messages</h2>
+              <p class="acars-sub">Showing only publicly published ACARS Drama messages, updated every 60 seconds.</p>
             </div>
             <div class="acars-controls">
               <span class="acars-status" id="acars-status">Loading feed…</span>
@@ -123,11 +123,11 @@
 
           <div class="acars-disclaimer" role="note">
             <span class="acars-disclaimer-tag">Worldwide Feed</span>
-            <span>Unlike the local ADS-B receiver above, these highlights come from <strong>all over the world</strong>, not just traffic above my QTH.</span>
+            <span>Unlike the local ADS-B receiver above, these messages come from <strong>all over the world</strong>, not just traffic above my QTH.</span>
           </div>
 
           <div class="acars-list" id="acars-list">
-            <div class="acars-empty">Loading published ACARS Drama insights…</div>
+            <div class="acars-empty">Loading published ACARS messages…</div>
           </div>
         </section>
 
@@ -289,7 +289,7 @@
       setInterval(refresh, 300000);
     })();
 
-    (function loadAcarsInsights() {
+    (function loadAcarsMessages() {
       const ACARS_PROXY_URL = '/api/acars';
       const POLL_MS = 60000;
 
@@ -300,10 +300,6 @@
       function normalizeItems(payload) {
         if (Array.isArray(payload)) return payload;
         if (payload && Array.isArray(payload.items)) return payload.items;
-        if (payload && Array.isArray(payload.insights)) return payload.insights;
-        if (payload && Array.isArray(payload.messages)) return payload.messages;
-        if (payload && Array.isArray(payload.results)) return payload.results;
-        if (payload && Array.isArray(payload.data)) return payload.data;
         return [];
       }
 
@@ -314,22 +310,6 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
-      }
-
-      function formatTopicTitle(topicKey) {
-        if (!topicKey) return 'ACARS Insight';
-        return String(topicKey)
-          .split('-')
-          .filter(Boolean)
-          .map(word => {
-            const upper = word.toUpperCase();
-            if (['AOG', 'GPS', 'ATC', 'EMS', 'EMT', 'PHX', 'PRC', 'GVA', 'LTN', 'KLM', 'PHNL', 'YSSY'].includes(upper)) {
-              return upper;
-            }
-            if (/^\d{3,}$/.test(word)) return word;
-            return word.charAt(0).toUpperCase() + word.slice(1);
-          })
-          .join(' ');
       }
 
       function formatTime(val) {
@@ -346,23 +326,33 @@
 
       function render(items) {
         if (!items.length) {
-          listEl.innerHTML = '<div class="acars-empty">No published ACARS Drama insights returned right now.</div>';
+          listEl.innerHTML = '<div class="acars-empty">No published ACARS messages in the latest 50 messages right now.</div>';
           return;
         }
 
         listEl.innerHTML = items.map(msg => {
-          const title = msg.title || formatTopicTitle(msg.topicKey);
-          const text = msg.content || msg.text || msg.summary || msg.message || msg.body || '';
-          const time = formatTime(msg.createdAt || msg.published_at || msg.timestamp);
+          const flight = (msg.flightNumber && msg.flightNumber !== 'null') ? msg.flightNumber : '';
+          const reg = msg.registration || '';
+          const title = flight || reg || 'ACARS Message';
+          const tail = (flight && reg) ? reg : '';
+          const acType = msg.aircraft?.friendlyType || msg.aircraft?.icaoType || '';
+          const location = msg.stationLocation || '';
+          const direction = msg.directionLabel || '';
+          const time = formatTime(msg.timestamp || msg.createdAt);
+          const text = msg.cleanedText || msg.content || '';
 
           return `
             <article class="acars-item is-published">
               <div class="acars-item-top">
                 <div class="acars-meta">
                   <span class="acars-flight">${escapeHtml(title)}</span>
+                  ${tail ? `<span class="acars-tail">${escapeHtml(tail)}</span>` : ''}
+                  ${acType ? `<span class="acars-tail">${escapeHtml(acType)}</span>` : ''}
+                  ${location ? `<span class="acars-tail">${escapeHtml(location)}</span>` : ''}
                   ${time ? `<span class="acars-time">${escapeHtml(time)}</span>` : ''}
                 </div>
                 <div class="acars-meta">
+                  ${direction ? `<span class="acars-tail">${escapeHtml(direction)}</span>` : ''}
                   <span class="acars-pill pub">Published</span>
                 </div>
               </div>
@@ -372,7 +362,7 @@
         }).join('');
       }
 
-      async function fetchInsights() {
+      async function fetchMessages() {
         statusEl.textContent = 'Checking ACARS feed…';
         try {
           const res = await fetch(ACARS_PROXY_URL, { cache: 'no-store' });
@@ -390,13 +380,13 @@
         } catch (err) {
           console.warn('ACARS Drama fetch error:', err);
           statusEl.textContent = 'Feed unavailable';
-          listEl.innerHTML = '<div class="acars-empty">Could not load published ACARS Drama insights right now.</div>';
+          listEl.innerHTML = '<div class="acars-empty">Could not load published ACARS messages right now.</div>';
         }
       }
 
-      refreshBtn.addEventListener('click', fetchInsights);
-      fetchInsights();
-      setInterval(fetchInsights, POLL_MS);
+      refreshBtn.addEventListener('click', fetchMessages);
+      fetchMessages();
+      setInterval(fetchMessages, POLL_MS);
     })();
   </script>
 </body>
