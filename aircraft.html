@@ -89,6 +89,11 @@
           </div>
         </div>
 
+        <div class="adsb-disclaimer" role="note">
+          <span class="adsb-disclaimer-tag">Local Receiver</span>
+          <span>Unlike the global ACARS highlights below, this map only shows <strong>live ADS-B traffic</strong> picked up by my home station.</span>
+        </div>
+
         <div class="live-map-frame">
           <iframe src="https://air.km7dkx.com/" title="Live ADS-B aircraft map from KM7DKX" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
         </div>
@@ -98,12 +103,17 @@
           <p>The spiky lines on the map show my <strong>estimated range</strong> from my at-home receiver. The antenna sits indoors in a window, so it may not be performing at its best. I've seen aircraft out to about <strong>76 NM</strong>, but actual range depends heavily on aircraft altitude: higher aircraft can be received from farther away.</p>
         </div>
 
+        <div class="live-map-actions">
+          <p>The map is served from my home receiver. If it does not load here, open it directly.</p>
+          <a class="button" href="https://air.km7dkx.com/" target="_blank" rel="noopener noreferrer">Open full ADS-B map ↗</a>
+        </div>
+
         <section class="acars-card" aria-label="ACARS Drama Published Insights">
           <div class="acars-head">
             <div>
               <div class="eyebrow">ACARS Drama · Published Insights</div>
               <h2>Recent ACARS Highlights</h2>
-              <p class="acars-sub">Showing only publicly published ACARS Drama insight posts. Updates automatically every 60 seconds.</p>
+              <p class="acars-sub">Showing publicly published ACARS Drama insight posts, updated every 60 seconds.</p>
             </div>
             <div class="acars-controls">
               <span class="acars-status" id="acars-status">Loading feed…</span>
@@ -111,15 +121,15 @@
             </div>
           </div>
 
+          <div class="acars-disclaimer" role="note">
+            <span class="acars-disclaimer-tag">Worldwide Feed</span>
+            <span>Unlike the local ADS-B receiver above, these highlights come from <strong>all over the world</strong>, not just traffic above my QTH.</span>
+          </div>
+
           <div class="acars-list" id="acars-list">
             <div class="acars-empty">Loading published ACARS Drama insights…</div>
           </div>
         </section>
-
-        <div class="live-map-actions">
-          <p>The map is served from my home receiver. If it does not load here, open it directly.</p>
-          <a class="button" href="https://air.km7dkx.com/" target="_blank" rel="noopener noreferrer">Open full ADS-B map ↗</a>
-        </div>
 
         <div class="feed-card network-card">
           <div>
